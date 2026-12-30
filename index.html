@@ -526,11 +526,12 @@
   let targetDate = getNewYearTarget();
   let effectOn = false;
 
+  /* ИСПРАВЛЕНО: цель — 1 января 00:00:00 (месяц 0 = январь) */
   function getNewYearTarget() {
     const now = new Date();
     const y = now.getFullYear();
-    let t = new Date(y, 11, 31, 0, 0, 0, 0);
-    if (now >= t) t = new Date(y + 1, 11, 31, 0, 0, 0, 0);
+    let t = new Date(y + 1, 0, 1, 0, 0, 0, 0);
+    if (now >= t) t = new Date(y + 2, 0, 1, 0, 0, 0, 0);
     return t;
   }
   function getSummerTarget() {
